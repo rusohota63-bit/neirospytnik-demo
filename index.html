@@ -1,280 +1,83 @@
 <!DOCTYPE html>
-<html lang="ru" data-scroll-behavior="smooth">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Нейроспутник - практический курс по DeepSeek и Qwen</title>
-  <meta name="description" content="Практический курс по DeepSeek и Qwen. Учимся с помощью ИИ собирать сайты, ботов и инструменты для работы.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="description" content="Учимся собирать сайты, ботов и инструменты для работы с помощью ИИ.">
+  <link rel="stylesheet" href="styles.css?v=orbit-1">
+  <link rel="icon" href="icon.svg">
+  <script src="app.js?v=orbit-1" defer></script>
 </head>
 <body>
   <div id="view-landing" class="view is-active">
     <div class="page">
-      <section class="hero">
-        <header class="site-header">
-          <a href="#/" class="site-wordmark" aria-label="Нейроспутник - на главную">НЕЙРОСПУТНИК</a>
-          <a href="#/login" class="site-login" id="site-login">Войти</a>
-        </header>
-
-        <div class="hero-copy">
-          <h1 class="hero-title">Нейроспутник</h1>
-          <p class="hero-lead">
-            Практический курс по DeepSeek и Qwen. Учимся с помощью ИИ собирать
-            сайты, ботов и инструменты для работы.
-          </p>
-        </div>
-
-        <div class="folders" aria-label="Разделы Нейроспутника">
-          <a href="#/login" class="folder folder-1"><span class="folder-tab">Вход</span></a>
-          <a href="#faq" class="folder folder-2"><span class="folder-tab">Вопросы</span></a>
-          <a href="#about" class="folder folder-3"><span class="folder-tab">О спутнике</span></a>
-          <a href="#how" class="folder folder-4"><span class="folder-tab">Как учиться</span></a>
-
-          <div class="folder folder-front">
-            <span class="folder-tab">Программа</span>
-            <div class="folder-content">
-              <p class="folder-meta">3 проекта · 8 уроков</p>
-              <p class="folder-title">Сайт, бот, инструмент</p>
-              <p class="folder-text">
-                Один урок - одна задача. В конце - три ссылки, которые не
-                стыдно отправить.
-              </p>
-              <div class="folder-actions">
-                <a href="#/login" class="button" id="hero-cta">Начать маршрут</a>
-                <a href="#program" class="text-link">Смотреть программу</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="program" class="band band-courses">
-        <div class="band-inner">
-          <div class="section-heading">
-            <h2>Программа</h2>
-            <p>
-              Один курс, два трека. Первый открыт в демо-режиме, второй
-              показывает, как выглядит закрытый доступ.
-            </p>
-          </div>
-          <div class="menu-sheet" id="program-sheet">
-            <p class="menu-note">Программа загружается.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="how" class="band band-how">
-        <div class="band-inner how-grid">
-          <div class="how-copy">
-            <h2>Как учиться</h2>
-            <p>
-              Никаких вебинаров на три часа. Один урок - одна задача. Сделал,
-              отметил, пошёл дальше.
-            </p>
-            <p>
-              В конце курса у тебя остаются не конспекты, а три ссылки:
-              сайт, бот и инструмент для работы.
-            </p>
-          </div>
-          <div class="slip">
-            <p class="slip-title">Один вечер</p>
-            <div class="slip-row">
-              <span>10 минут</span><span class="slip-dots" aria-hidden="true"></span><span>Вход по Telegram</span>
-            </div>
-            <div class="slip-row">
-              <span>20 минут</span><span class="slip-dots" aria-hidden="true"></span><span>Первый урок</span>
-            </div>
-            <div class="slip-row">
-              <span>2 часа</span><span class="slip-dots" aria-hidden="true"></span><span>Свой проект</span>
-            </div>
-            <div class="slip-row">
-              <span>30 минут</span><span class="slip-dots" aria-hidden="true"></span><span>Публикация</span>
-            </div>
-            <div class="slip-total"><span>На выходе</span><strong>Сайт, бот, инструмент</strong></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="inside" class="band band-inside">
-        <div class="band-inner">
-          <div class="section-heading">
-            <h2>Внутри спутника</h2>
-            <p>
-              Кабинет, курс, урок и вход. Это не картинки из Figma - рабочий
-              прототип, который можно открыть.
-            </p>
-          </div>
-          <div class="plates">
-            <figure>
-              <img src="images/app-dashboard.png" alt="Кабинет ученика: следующий урок, прогресс и доступ" width="1440" height="900" loading="lazy">
-              <figcaption>Кабинет: что учить дальше</figcaption>
-            </figure>
-            <figure>
-              <img src="images/app-course.png" alt="Страница курса: модули, уроки и статусы" width="1440" height="900" loading="lazy">
-              <figcaption>Курс: программа и статусы уроков</figcaption>
-            </figure>
-            <figure>
-              <img src="images/app-lesson.png" alt="Страница урока: видео, текст и содержание курса" width="1440" height="900" loading="lazy">
-              <figcaption>Урок: видео, текст и содержание</figcaption>
-            </figure>
-            <figure>
-              <img src="images/app-login.png" alt="Страница входа с пропуском и демо-входом" width="1440" height="900" loading="lazy">
-              <figcaption>Вход: пропуск и демо-режим</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section id="about" class="band band-about">
-        <div class="band-inner">
-          <div class="letter">
-            <div class="letter-mark" aria-hidden="true">JK</div>
-            <h2>О спутнике</h2>
-            <p>
-              Я собрала Нейроспутник, потому что мне надоели курсы, после
-              которых остаётся папка конспектов и ноль проектов.
-            </p>
-            <p>
-              Здесь всё наоборот. Короткий урок, одно действие, результат,
-              который можно показать. Не «изучим сорок инструментов», а
-              «сегодня соберём страницу, бота или инструмент».
-            </p>
-            <p>
-              Я не обещаю, что через месяц ты станешь разработчиком. Я обещаю,
-              что у тебя будут сайт, бот и инструмент, которые можно показать.
-            </p>
-            <p>
-              Меня зовут Jane Kosykh. Я учу взрослых работать с ИИ-инструментами
-              и сама собираю продукты с ИИ. Основной стек - DeepSeek Harness и
-              Qwen Coder, Codex и Antigravity - как второй взгляд.
-              Нейроспутник - это попутчик: он ведёт от первого экрана до
-              рабочего инструмента.
-            </p>
-            <p class="letter-sign">Jane Kosykh <span>автор и преподаватель</span></p>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq" class="band band-faq">
-        <div class="band-inner faq-grid">
-          <h2>Вопросы</h2>
-          <div class="faq-text">
-            <p><strong>Кому подойдёт?</strong> Взрослым, которые хотят делать продукты с ИИ, а не учить синтаксис ради синтаксиса.</p>
-            <p><strong>Нужен ли опыт в коде?</strong> Нет. Нужен ноутбук, браузер и желание доводить начатое до ссылки, которую можно показать.</p>
-            <p><strong>Что я соберу?</strong> Сайт, бота и инструмент для работы. Три проекта, которые можно показать.</p>
-            <p><strong>Как я получу доступ?</strong> После оплаты бот пришлёт ссылку. Вход через Telegram, без пароля. В прототипе доступ открывается демо-кнопкой.</p>
-            <p><strong>Можно ли учиться с телефона?</strong> Кабинет и уроки работают на телефоне. Для практики понадобится ноутбук.</p>
-            <p><strong>Что, если Telegram не открывается?</strong> На входе есть запасной путь: одноразовая ссылка через бота, без виджета.</p>
-            <p><strong>Сколько времени нужно?</strong> Два-три часа в неделю. Один урок - одна задача, без трёхчасовых вебинаров.</p>
-            <p><strong>Можно ли вернуть деньги?</strong> Условия возврата будут в оферте. До запуска оплаты этот вопрос решается вручную.</p>
-            <p><strong>Почему такой стек?</strong> Нам нужны инструменты, которые работают у ученика, а не только на скриншоте в уроке. Основа - DeepSeek Harness и Qwen Coder, Codex и Antigravity - как второй взгляд.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="enter" class="band band-enter">
-        <div class="enter-copy">
-          <h2 class="enter-lead">Сайт. Бот. Инструмент.</h2>
-          <p class="enter-note">Один курс, два трека и три проекта, которые можно показать.</p>
-        </div>
-        <div class="reply-card">
-          <h2>Начни маршрут</h2>
-          <p>Вход через Telegram. Без паролей и лишних форм.</p>
-          <a href="#/login" class="button" id="cta-login">Начать</a>
-        </div>
-      </section>
-
-      <footer class="site-footer">
-        <div class="footer-top">
-          <p>Практический курс по DeepSeek и Qwen. Учимся собирать сайты, ботов и инструменты для работы.</p>
-          <div class="footer-links">
-            <a href="https://t.me/janeprogame" target="_blank" rel="noreferrer">Telegram</a>
-            <span>neirospytnik.ru</span>
-          </div>
-        </div>
-        <div class="footer-wordmark" aria-hidden="true">НЕЙРОСПУТНИК</div>
-      </footer>
-    </div>
-  </div>
-
+    <section class="hero sky">
+    <header class="bar wrap"><a class="wordmark" aria-label="Нейроспутник - на главную" href="#/">Нейроспутник</a>
+    <nav class="public-nav" aria-label="О курсе"><a href="#courses">Программа</a><a href="#how">Как учиться</a><a href="#faq">Вопросы</a></nav><a class="site-login" id="site-login" href="#/login">Личный кабинет <i class="icon up-right" aria-hidden="true"></i></a></header>
+    <div class="stage wrap">
+    <div class="hero-copy">
+    <p class="kicker">Практический курс по DeepSeek и Qwen</p>
+    <h1>Собери сайт и бота<br/>с помощью ИИ</h1>
+    <p class="lead">За 8 уроков создашь сайт, Telegram-бота и свой инструмент для работы.</p>
+    <div class="actions"><a class="button" id="hero-cta" href="#/login/first">Первый урок бесплатно <i class="icon arrow" aria-hidden="true"></i></a><a class="jump" href="#courses">Программа курса <i class="icon south" aria-hidden="true"></i></a></div></div>
+    <div class="flight" aria-hidden="true"><span class="art satellite"></span></div></div></section>
+    <section class="projects wrap" aria-label="Проекты курса">
+    <div class="project"><span aria-hidden="true" class="art computer"></span>
+    <div><b>01</b>
+    <h2>Сайт</h2><p>Страница по твоей идее</p></div></div>
+    <div class="project"><span aria-hidden="true" class="art plane"></span>
+    <div><b>02</b>
+    <h2>Telegram-бот</h2><p>Ответы на вопросы клиентов</p></div></div>
+    <div class="project"><span aria-hidden="true" class="art calculator"></span>
+    <div><b>03</b>
+    <h2>Инструмент</h2><p>Например, калькулятор цен</p></div></div></section>
+    <main>
+    <section id="courses" class="band wrap">
+    <div class="section-head">
+    <h2>Программа курса</h2><p>Два трека · 8 уроков · Доступ на год</p></div>
+    <div class="program" id="program-sheet"></div></section>
+    <section id="how" class="how sky">
+    <div class="wrap band">
+    <h2>Как учиться</h2><ol><li>Выбери урок в кабинете. Спутник на орбите покажет, с какого урока продолжить.</li><li>Открой инструкцию и повтори шаги на своём проекте.</li><li>Проверь результат и нажми «Завершить урок». Спутник перейдёт к следующей точке.</li></ol><a class="button" id="cta-login" href="#/login">Открыть кабинет <i class="icon arrow" aria-hidden="true"></i></a></div></section>
+    <section id="inside" class="band wrap">
+    <h2>Внутри Нейроспутника</h2>
+    <div class="previews"><a href="#/login"><img src="images/preview-dashboard.webp" alt="Кабинет с орбитой и программой" width="1586" height="992" loading="lazy"/>Личный кабинет</a><a href="#/login/first"><img src="images/preview-lesson.webp" alt="Урок и содержание трека" width="1586" height="992" loading="lazy"/>Страница урока</a></div></section>
+    <section id="about" class="split band wrap">
+    <h2>О курсе</h2>
+    <div><p>Я собрала «Нейроспутник», потому что мне надоели курсы, после которых остаётся папка конспектов и ноль проектов.</p><p>Здесь у каждого урока есть конкретная задача. Сегодня собираем первый экран сайта, в следующий раз учим бота отвечать клиенту. В конце у тебя будут три проекта, которые можно показать.</p><strong>Jane Kosykh</strong> · автор курса</div></section>
+    <section id="faq" class="split band wrap">
+    <h2>Вопросы</h2>
+    <div>
+    <details><summary>Кому подойдёт курс?</summary><p>Тем, кто хочет самостоятельно сделать страницу, запустить бота или автоматизировать задачу на работе.</p></details>
+    <details><summary>Нужен ли опыт в коде?</summary><p>Начинаем с установки и первого запроса. Ты будешь описывать задачи своими словами, проверять результат и просить ИИ внести правки.</p></details>
+    <details><summary>Что я соберу?</summary><p>Сайт, Telegram-бота и инструмент под свою задачу. Например, можно собрать калькулятор стоимости услуг или генератор писем.</p></details>
+    <details><summary>Можно ли учиться с телефона?</summary><p>Читать уроки можно с телефона. Для практики понадобится ноутбук или компьютер.</p></details>
+    <details><summary>Сколько времени нужно?</summary><p>Ориентир для практики и занятий по курсу - два-три часа в неделю. Проходи уроки в удобном темпе.</p></details>
+    <details><summary>Зачем нужны две нейросети?</summary><p>С DeepSeek Harness ты сделаешь сайт и бота. На втором треке попробуешь Qwen Coder и сравнишь, как два агента решают твои задачи. Codex и Antigravity входят в дополнительные уроки.</p></details>
+    <details><summary>Как получить доступ?</summary><p>Сейчас можно войти в демо и пройти первый трек. Для второго трека предусмотрена отдельная кнопка демо-доступа. Оплата пока отключена.</p></details>
+    <details><summary>Что делать, если Telegram недоступен?</summary><p>Для входа в демо достаточно указать имя. В полной версии есть и запасной способ входа по ссылке через бота.</p></details>
+    <details><summary>Можно ли вернуть деньги?</summary><p>Платежи пока не принимаются. Условия возврата появятся в оферте перед запуском продаж.</p></details></div></section></main>
+    <footer class="mast">
+    <div class="bar wrap"><a class="wordmark" aria-label="Нейроспутник - на главную" href="#/">Нейроспутник</a><a href="https://t.me/janeprogame" target="_blank" rel="noreferrer">Telegram <i class="icon up-right" aria-hidden="true"></i></a></div></footer></div></div>
   <div id="view-login" class="view">
-    <main class="login-page">
-      <div class="login-inner">
-        <div class="login-copy">
-          <a href="#/" class="login-wordmark">НЕЙРОСПУТНИК</a>
-          <h1>Вход в Нейроспутник</h1>
-          <p>Курсы, уроки и прогресс в одном месте. Вход через Telegram, без пароля.</p>
-          <p class="login-note">
-            Это статическое демо. Вход, прогресс и доступ сохраняются только в
-            твоём браузере. Telegram и база здесь не подключены.
-          </p>
-        </div>
-
-        <div class="pass">
-          <h2>Твой пропуск</h2>
-          <p class="pass-note">Один клик через Telegram. Без паролей.</p>
-          <p class="form-note">
-            В демо виджет Telegram выключен. Ниже - демо-вход, он открывает первый трек.
-          </p>
-
-          <div class="pass-divider"><span>или</span></div>
-
-          <form class="demo-form" id="demo-form">
-            <label for="demo-name">Демо-вход без Telegram</label>
-            <div class="field-row">
-              <input id="demo-name" value="Демо-ученик" maxlength="60" autocomplete="name">
-              <button class="button" type="submit">Войти</button>
-            </div>
-          </form>
-
-          <div class="bot-login">
-            <h2>Вход через бота</h2>
-            <p>Если виджет Telegram не открывается, войди по одноразовой ссылке.</p>
-            <button class="button button-ghost" type="button" id="bot-demo">Войти через бота</button>
-            <p class="form-note">В статическом демо бот не подключён. Используй демо-вход выше.</p>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
-
+    <main class="login-page sky">
+    <div class="wrap">
+    <div class="bar"><a class="wordmark" aria-label="Нейроспутник - на главную" href="#/">Нейроспутник</a></div>
+    <div class="login-inner">
+    <div class="login-copy">
+    <h1>Вход в Нейроспутник</h1><p>Твои уроки, проекты и прогресс в одном месте.</p>
+    <div class="flight" aria-hidden="true"><span class="art satellite"></span></div></div>
+    <div class="pass">
+    <h2>Личный кабинет</h2><p>Для демо достаточно имени. Первый трек откроется без оплаты.</p>
+    <form class="demo-form" id="demo-form"><label for="demo-name">Твоё имя</label>
+    <div class="field-row"><input id="demo-name" maxLength="60" autoComplete="name" value="Демо-ученик"/><button class="button" type="submit">Войти</button></div></form>
+    <p class="form-note">В демо прогресс сохраняется в этом браузере.</p></div></div></div></div></main></div>
   <div id="view-app" class="view">
-    <div class="app">
-      <aside class="app-sidebar">
-        <a href="#/learn" class="app-wordmark">НЕЙРОСПУТНИК</a>
-        <div class="app-user">
-          <span class="app-user-name" id="app-user-name">Демо-ученик</span>
-          <span class="app-user-role">ученик</span>
-        </div>
-        <nav class="app-nav" aria-label="Разделы кабинета">
-          <a href="#/learn" class="app-nav-item is-active">Мои курсы</a>
-          <a href="#/" class="app-nav-item">На главную</a>
-        </nav>
-        <div class="app-sidebar-foot">
-          <button class="app-logout" type="button" data-logout>Выйти</button>
-        </div>
-      </aside>
-
-      <details class="app-mobile">
-        <summary class="app-mobile-bar">
-          <span class="app-mobile-wordmark">НЕЙРОСПУТНИК</span>
-          <span class="app-mobile-menu">Меню</span>
-        </summary>
-        <nav class="app-mobile-nav" aria-label="Разделы кабинета">
-          <a href="#/learn">Мои курсы</a>
-          <a href="#/">На главную</a>
-          <button type="button" data-logout>Выйти</button>
-        </nav>
-      </details>
-
-      <main class="app-main" id="app-main"></main>
-    </div>
-  </div>
-
-  <script src="app.js" defer></script>
+    <header class="mast">
+    <nav class="bar wrap" aria-label="Кабинет"><a class="wordmark" aria-label="Нейроспутник - на главную" href="#/">Нейроспутник</a><a class="my-link" href="#/learn">Мои курсы</a><a class="home-link" href="#/">На сайт <i class="icon up-right" aria-hidden="true"></i></a>
+    <details class="profile"><summary aria-label="Профиль и выход"><span class="avatar"></span><i class="icon down" aria-hidden="true"></i></summary>
+    <div><strong id="app-user-name"></strong><a href="#/">На сайт</a><button type="button" data-logout>Выйти</button></div></details></nav></header>
+    <main id="app-main"></main></div>
 </body>
 </html>

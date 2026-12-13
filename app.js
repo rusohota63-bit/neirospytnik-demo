@@ -297,168 +297,127 @@ function duration(n) {
   return n ? `${Math.round(n / 60)} мин` : "текст";
 }
 
-function progressHtml(track) {
-  const progress = trackProgress(track);
-  return `
-    <div class="progress-wrap">
-      <div class="progress" role="progressbar" aria-valuenow="${progress.percent}" aria-valuemin="0" aria-valuemax="100">
-        <div class="progress-fill" style="width:${progress.percent}%"></div>
-      </div>
-      <span class="progress-label">${progress.done} из ${progress.total}</span>
-    </div>`;
+function icon(name) {
+  return `<i class="icon ${name}" aria-hidden="true"></i>`;
+}
+
+function progressHtml(track, label = true) {
+  const p = trackProgress(track);
+  return `<div class="progress-wrap">
+    <div class="progress" role="progressbar" aria-label="Прогресс трека" aria-valuenow="${p.percent}" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-fill" style="width:${p.percent}%"></div>
+    </div>
+    ${label ? `<span class="progress-label">Пройдено уроков: ${p.done} из ${p.total}</span>` : ""}
+  </div>`;
 }
 
 function showView(id) {
-  document.querySelectorAll(".view").forEach((view) => {
-    view.classList.toggle("is-active", view.id === id);
-  });
+  document.querySelectorAll(".view").forEach(view => view.classList.toggle("is-active",view.id === id));
+  document.querySelector(".profile").open = false;
 }
 
 function renderLanding() {
-  renderLandingAuth();
-  renderProgramSheet();
+  const enter = state.user ? "#/learn" : "#/login";
+  document.querySelector("#site-login").href = enter;
+  document.querySelector("#cta-login").href = enter;
+  const start = document.querySelector("#hero-cta");
+  start.href = state.user ? enter : "#/login/first";
+  start.innerHTML = (state.user ? "Мои курсы" : "Первый урок бесплатно") + " " + icon("arrow");
+  document.querySelectorAll(".previews a").forEach((a,i) => a.href = !state.user ? enter : i ? "#/lesson/deepseek/ustanovka-harness" : enter);
+  document.querySelector("#program-sheet").innerHTML = TRACKS.map((track,i) => `
+    <article class="track">
+      <p class="kicker">Трек ${String(i+1).padStart(2,"0")}</p>
+      <h3>${track.title}</h3>
+      <ul>${allLessons(track).map(lesson => `
+        <li><strong>${lesson.title}</strong><small>${duration(lesson.duration)}</small><p>${lesson.summary}</p></li>
+      `).join("")}</ul>
+      <div class="track-foot">
+        <strong>${money(track.price)}</strong>
+        <a class="jump" href="${state.user ? "#/course/" + track.id : enter}">
+          ${state.user && isOpen(track) ? "Открыть трек" : "Посмотреть в демо"} ${icon("arrow")}
+        </a>
+      </div>
+    </article>`).join("");
 }
 
-function renderLandingAuth() {
-  const href = state.user ? "#/learn" : "#/login";
-  const siteLogin = document.querySelector("#site-login");
-  const heroCta = document.querySelector("#hero-cta");
-  const ctaLogin = document.querySelector("#cta-login");
-
-  if (siteLogin) {
-    siteLogin.href = href;
-    siteLogin.textContent = state.user ? "Мои курсы" : "Войти";
-  }
-  if (heroCta) {
-    heroCta.href = href;
-    heroCta.textContent = state.user ? "Мои курсы" : "Начать маршрут";
-  }
-  if (ctaLogin) {
-    ctaLogin.href = href;
-    ctaLogin.textContent = state.user ? "Открыть кабинет" : "Начать";
-  }
+function step(track,lesson,i,current,list = false) {
+  const done = isDone(lesson.id);
+  const open = isOpen(track);
+  const mark = !open ? icon("lock") : done ? icon("check") : current ? icon("play") : i + 1;
+  const classes = "step" + (current ? " active" : "") + (done ? " done" : "");
+  const content = `<span class="marker" aria-hidden="true">${mark}</span>
+    <span>${lesson.title}</span>
+    ${list ? `<small>${done ? "Пройдено" : duration(lesson.duration)}</small>${icon("right")}` : ""}`;
+  return open
+    ? `<a class="${classes}" href="#/lesson/${track.id}/${lesson.id}" ${current ? 'aria-current="step"' : ""} aria-label="${lesson.title}${done ? ", пройдено" : ""}">${content}</a>`
+    : `<span class="${classes} is-locked">${content}</span>`;
 }
 
-function renderProgramSheet() {
-  const holder = document.querySelector("#program-sheet");
-  if (!holder) return;
-
-  holder.innerHTML = `
-    <div class="menu-top">
-      <p class="menu-note">Программа курса. Доступ на год. Первый урок - без оплаты.</p>
-    </div>
-    ${TRACKS.map((track) => {
-      const lessons = allLessons(track);
-      return `
-        <div class="menu-group">
-          <div class="menu-group-head">
-            <h3>${track.title}</h3>
-            <span class="menu-price">${money(track.price)}</span>
-          </div>
-          <p class="menu-sub">${track.subtitle}</p>
-          <ul class="menu-items">
-            ${lessons.map((lesson) => `
-              <li class="menu-item">
-                <span class="menu-item-title">${lesson.title}</span>
-                <span class="menu-dots" aria-hidden="true"></span>
-                <span class="menu-item-time">${duration(lesson.duration)}</span>
-                <span class="menu-item-note">${lesson.summary}</span>
-              </li>`).join("")}
-          </ul>
-          <p class="menu-group-foot">
-            ${lessonsLabel(lessons.length)} · доступ на год · ${track.id === "deepseek" ? "открыт в демо" : "после оплаты"}
-          </p>
-        </div>`;
-    }).join("")}
-    <p class="menu-foot">Вход через Telegram. Пароли не нужны.</p>`;
-}
-
-function renderLogin() {
-  showView("view-login");
-}
-
-function renderApp(page, parts) {
-  const userName = document.querySelector("#app-user-name");
-  if (userName && state.user) userName.textContent = state.user.name;
-
-  if (page === "learn") {
-    renderDashboard();
-  } else if (page === "course") {
-    renderCourse(parts[1] || "deepseek");
-  } else if (page === "lesson") {
-    renderLesson(parts[1] || "deepseek", parts[2]);
+const lastPosition = new Map();
+function renderOrbit(track, lessons, index) {
+  const point = i => {
+    const t = lessons.length < 2 ? 0.5 : 0.1 + 0.79 * i / (lessons.length - 1);
+    return { left: t * 100 + "%", top: (255 - 285 * t + 117 * t * t) / 3 + "%" };
+  };
+  const pos = index < 0 ? lessons.length - 1 : index;
+  const orbit = document.querySelector(".orbit");
+  lessons.forEach((item,i) => {
+    const node = document.createElement("span");
+    node.className = "node" + (isDone(item.id) ? " passed" : i === index ? " now" : "");
+    if (isDone(item.id)) node.innerHTML = icon("check");
+    Object.assign(node.style,point(i));
+    orbit.append(node);
+  });
+  const probe = orbit.querySelector(".probe");
+  Object.assign(probe.style, point(pos));
+  const start = lastPosition.get(track.id);
+  if (start < pos && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const frames = Array.from({ length: 21 }, (_,i) => point(start + (pos - start) * i / 20));
+    probe.animate(frames, { duration: 950, easing: "ease-in-out" });
   }
-
-  showView("view-app");
+  lastPosition.set(track.id,pos);
 }
 
 function renderDashboard() {
-  const track = TRACKS[0];
-  const progress = trackProgress(track);
-  const openCount = state.qwenUnlocked ? 2 : 1;
-  const qwenProgress = trackProgress(TRACKS[1]);
-
-  const nextText = progress.next
-    ? `<p class="panel-next">Следующий урок: ${progress.next.title}</p>`
-    : `<p class="panel-next">Все уроки отмечены. Курс пройден.</p>`;
-  const nextAction = progress.next
-    ? `<a class="button" href="#/lesson/${track.id}/${progress.next.id}">Открыть урок</a>`
-    : `<a class="button" href="#/course/${track.id}">Открыть курс</a>`;
-
-  const main = document.querySelector("#app-main");
-  if (!main) return;
-
-  main.innerHTML = `
-    <div class="learn-page">
-      <header class="page-head">
-        <div>
-          <h1>Твой маршрут</h1>
-          <p class="page-sub">${state.user ? state.user.name : "Демо-ученик"} · ${progress.done} из ${progress.total} уроков · доступ открыт</p>
+  const track = TRACKS.find(t => isOpen(t) && trackProgress(t).next) || TRACKS[0];
+  const { lessons, next, done } = trackProgress(track);
+  const index = lessons.indexOf(next);
+  document.querySelector("#app-main").innerHTML = `
+    <section class="journey sky">
+      <div class="wrap">
+        <div class="current">
+          <p class="kicker">Трек ${String(TRACKS.indexOf(track)+1).padStart(2,"0")}${next ? "　/　Урок " + (index+1) + " из " + lessons.length : ""}</p>
+          <h1>${next ? next.title : "Трек пройден!"}</h1>
+          <p class="summary">${next ? next.summary : "Все уроки отмечены. К ним можно вернуться в любой момент."}</p>
+          <div class="actions">
+            <a class="button" href="${next ? "#/lesson/" + track.id + "/" + next.id : "#/course/" + track.id}">
+              ${icon(next ? "play" : "arrow")}${next ? (done ? "Продолжить урок" : "Начать урок") : "Повторить уроки"}
+            </a>
+            ${next && next.duration ? `<span class="duration">${icon("clock")}${duration(next.duration)}</span>` : ""}
+          </div>
         </div>
-        <a class="button" href="#/course/${track.id}">Продолжить</a>
-      </header>
-
-      <div class="count-row">
-        <div class="count"><span>Треков открыто</span><strong>${openCount}</strong><small>из ${TRACKS.length}</small></div>
-        <div class="count"><span>Уроков всего</span><strong>${progress.total}</strong><small>в открытом треке</small></div>
-        <div class="count"><span>Пройдено</span><strong>${progress.done}</strong><small>отмечено вручную</small></div>
-        <div class="count"><span>Осталось</span><strong>${Math.max(progress.total - progress.done, 0)}</strong><small>до конца</small></div>
-      </div>
-
-      <div class="home-grid">
-        <section class="panel panel-main">
-          <div class="panel-head"><h2>Продолжить</h2><span class="panel-percent">${progress.percent}%</span></div>
-          <p class="panel-course">${track.title}</p>
-          ${nextText}
-          ${progressHtml(track)}
-          ${nextAction}
-        </section>
-
-        <aside class="panel panel-side">
-          <h2>Доступ</h2>
-          <p class="access-status">Открыт</p>
-          <p class="panel-note">Без срока</p>
-          <a href="#/course/${track.id}" class="text-link">Программа</a>
-        </aside>
-      </div>
-
-      <section class="panel panel-courses">
-        <div class="panel-head"><h2>Программа</h2><span class="panel-count">${TRACKS.length}</span></div>
-        <div class="course-list">
-          ${TRACKS.map((item) => {
-            const itemProgress = item.id === "deepseek" ? progress : qwenProgress;
-            const open = item.id === "deepseek" || state.qwenUnlocked;
-            return `
-              <a class="course-row" href="#/course/${item.id}">
-                <span class="course-row-title">${item.title}</span>
-                <span class="course-row-meta">${lessonsLabel(allLessons(item).length)} · ${money(item.price)}</span>
-                <span class="course-row-status">${open ? "Открыт" : "Закрыт"}</span>
-                <span class="course-row-percent">${itemProgress.percent}%</span>
-              </a>`;
-          }).join("")}
+        <div class="orbit" aria-hidden="true">
+          <svg viewBox="0 0 800 300" preserveAspectRatio="none"><path d="M0 255 Q400 112.5 800 87"></path></svg>
+          <span class="probe${next ? "" : " landed"}"><span class="art satellite"></span></span>
         </div>
+      </div>
+    </section>
+    <div class="wrap learning">
+      <section>
+        <header class="list-head"><h2><a href="#/course/${track.id}">${track.title}</a></h2>${progressHtml(track)}</header>
+        ${lessons.map((item,i) => step(track,item,i,index===i,true)).join("")}
       </section>
+      ${TRACKS.filter(t => track !== t).map(t => {
+        const p = trackProgress(t);
+        return `<a class="other" href="#/course/${t.id}">
+          <span class="art ${t === TRACKS[0] ? "computer" : "calculator"}" aria-hidden="true"></span>
+          <h2>${t.title}</h2>
+          <span class="access">${isOpen(t) ? p.done + " из " + p.total : icon("lock") + " Доступ закрыт"}</span>
+          ${icon("right")}
+        </a>`;
+      }).join("")}
     </div>`;
+  renderOrbit(track, lessons, index);
 }
 
 function paywallHtml(track) {
@@ -480,8 +439,8 @@ function renderCourse(trackId) {
   if (!main) return;
 
   main.innerHTML = `
-    <div class="course-page">
-      <a class="back-link" href="#/learn">← Мои курсы</a>
+    <div class="course-page wrap">
+      <a class="back-link" href="#/learn">${icon("back")} Мои курсы</a>
 
       <header class="course-head">
         <div class="course-head-copy">
@@ -524,150 +483,110 @@ function renderCourse(trackId) {
     </div>`;
 }
 
-function renderLesson(trackId, lessonId) {
+function renderLesson(trackId, lessonId, preserveScroll = false) {
   const track = getTrack(trackId);
-  const lessons = allLessons(track);
-  const lesson = lessons.find((item) => item.id === lessonId) || lessons[0];
-  const module = track.modules.find((item) => item.lessons.some((entry) => entry.id === lesson.id));
+  const { lessons, done, total } = trackProgress(track);
+  const lesson = lessons.find(item => item.id === lessonId) || lessons[0];
   const index = lessons.indexOf(lesson);
+  const prev = lessons[index - 1];
+  const next = lessons[index + 1];
   const access = isOpen(track);
-  const done = isDone(lesson.id);
-  const progress = trackProgress(track);
-  const prev = index > 0 ? lessons[index - 1] : null;
-  const next = index < lessons.length - 1 ? lessons[index + 1] : null;
-  const main = document.querySelector("#app-main");
-  if (!main) return;
-
-  const body = access
-    ? `
-      <div class="video-placeholder">
-        <p class="video-mark">Видео</p>
-        <div>
-          <p class="video-label">Kinescope</p>
-          <p class="video-note">Плеер появится здесь, когда в уроке будет ID видео.</p>
-        </div>
-      </div>
-      <div class="markdown">${lesson.body}</div>
-      <div class="lesson-actions">
-        <button class="button ${done ? "button-done" : ""}" type="button" data-complete="${lesson.id}" ${done ? "disabled" : ""}>
-          ${done ? "Урок завершён" : "Завершить урок"}
-        </button>
-        <div class="lesson-pager">
-          ${prev ? `<a class="button button-ghost" href="#/lesson/${track.id}/${prev.id}">← Назад</a>` : ""}
-          ${next ? `<a class="button button-ghost" href="#/lesson/${track.id}/${next.id}">Следующий →</a>` : ""}
-        </div>
-      </div>`
-    : paywallHtml(track);
-
-  main.innerHTML = `
-    <div class="lesson-page">
-      <div class="lesson-layout">
-        <article class="lesson-content">
-          <a class="back-link" href="#/course/${track.id}">← ${track.title}</a>
-          <p class="lesson-meta">${module.title} · урок ${index + 1} из ${lessons.length} · ${duration(lesson.duration)}</p>
-          <h1>${lesson.title}</h1>
-          <p class="lesson-summary">${lesson.summary}</p>
-          ${body}
-        </article>
-
-        <aside class="lesson-toc">
-          <div class="toc-head"><h2>Содержание</h2><span>${progress.done} из ${progress.total}</span></div>
-          ${progressHtml(track)}
-          ${track.modules.map((item) => `
-            <div class="toc-group">
-              <p class="toc-title">${item.title}</p>
-              ${item.lessons.map((entry) => {
-                const accessible = access;
-                const current = entry.id === lesson.id;
-                const entryDone = isDone(entry.id);
-                return accessible
-                  ? `<a class="toc-item ${current ? "is-current" : ""} ${entryDone ? "is-done" : ""}" href="#/lesson/${track.id}/${entry.id}"><span class="toc-dot" aria-hidden="true"></span><span>${entry.title}</span></a>`
-                  : `<span class="toc-item is-locked"><span class="toc-dot" aria-hidden="true"></span><span>${entry.title}</span></span>`;
-              }).join("")}
-            </div>`).join("")}
-        </aside>
-      </div>
+  const complete = isDone(lesson.id);
+  const harness = lesson.id === "ustanovka-harness";
+  const art = {
+    "zachem-spytnik": "satellite", "sayt-pervyy-ekran": "computer", "bot-pervyy-scenariy": "plane",
+    "qwen-vtoroy-agent": "computer", "instrument-dlya-raboty": "calculator",
+    "codex-proverka": "calculator", "antigravity-obzor": "satellite",
+  };
+  const y = window.scrollY;
+  document.querySelector("#app-main").innerHTML = `
+    <div class="lesson-layout wrap">
+      <article>
+        <a class="back-link" href="#/course/${track.id}">${icon("back")}${track.title}</a>
+        <p class="kicker">Урок ${index + 1} из ${total}${lesson.duration ? " • " + duration(lesson.duration) : ""}</p>
+        <h1>${lesson.title}</h1>
+        <p class="lesson-summary">${lesson.summary}</p>
+        ${access ? `
+          <div class="video-frame sky ${harness ? "harness" : "poster"}" data-lesson="${lesson.id}">
+            ${harness ? "" : `<span class="art ${art[lesson.id] || "satellite"}" aria-hidden="true"></span>`}
+            <button class="read" type="button" data-notes>К тексту урока ${icon("south")}</button>
+          </div>
+          <div class="markdown" id="notes">${lesson.body}</div>` : paywallHtml(track)}
+      </article>
+      <aside class="lesson-toc">
+        <div class="toc-head"><h2>Содержание</h2><span>${done} из ${total}</span></div>
+        ${progressHtml(track,false)}
+        <nav aria-label="Уроки трека">${lessons.map((item,i) => step(track,item,i,index===i)).join("")}</nav>
+        ${access ? `<div class="lesson-actions">
+          <button class="button ${complete ? "button-done" : ""}" type="button" data-complete="${lesson.id}" ${complete ? "disabled" : ""}>
+            ${icon("check")}${complete ? "Урок завершён" : "Завершить урок"}
+          </button>
+          ${done === total ? `<p class="celebrate" role="status">${icon("sparkle")} Трек пройден!</p>` : ""}
+          <div class="pager">
+            ${prev ? `<a href="#/lesson/${track.id}/${prev.id}">${icon("back")} Назад</a>` : ""}
+            ${next && done < total ? `<a href="#/lesson/${track.id}/${next.id}">Следующий урок ${icon("arrow")}</a>`
+              : `<a href="#/learn">Мои курсы ${icon("arrow")}</a>`}
+          </div>
+        </div>` : ""}
+      </aside>
     </div>`;
+  if (preserveScroll) window.scrollTo({ top: y, behavior: "instant" });
 }
 
 function route() {
   const hash = location.hash || "#/";
-
-  if (!hash.startsWith("#/")) {
-    renderLanding();
+  const [page,track,lesson] = hash.slice(2).split("/");
+  if (!hash.startsWith("#/") || !page) {
     showView("view-landing");
-    return;
-  }
-
-  const parts = hash.slice(2).split("/").filter(Boolean);
-  const page = parts[0] || "";
-
-  if (page === "login") {
-    renderLogin();
-    window.scrollTo(0, 0);
-    return;
-  }
-
-  if (["learn", "course", "lesson"].includes(page)) {
-    if (!state.user) {
-      location.hash = "#/login";
+    renderLanding();
+    if (!hash.startsWith("#/")) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
       return;
     }
-    document.querySelectorAll("details.app-mobile").forEach((details) => {
-      details.open = false;
-    });
-    renderApp(page, parts);
-    window.scrollTo(0, 0);
-    return;
+  } else if (page === "login") {
+    if (state.user) { location.hash = "#/learn"; return; }
+    showView("view-login");
+    document.querySelector(".pass h2").textContent = track === "first" ? "Первый урок" : "Личный кабинет";
+  } else {
+    if (!state.user) { location.hash = "#/login"; return; }
+    showView("view-app");
+    document.querySelector("#app-user-name").textContent = state.user.name;
+    document.querySelector(".avatar").textContent = state.user.name.slice(0,1).toUpperCase();
+    if (page === "lesson") renderLesson(track,lesson);
+    else if (page === "course") renderCourse(track);
+    else renderDashboard();
   }
-
-  renderLanding();
-  showView("view-landing");
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-document.addEventListener("submit", (event) => {
+document.addEventListener("submit", event => {
   if (event.target.id !== "demo-form") return;
   event.preventDefault();
-  const input = document.querySelector("#demo-name");
-  const name = (input.value || "").trim().slice(0, 60) || "Демо-ученик";
+  const name = document.querySelector("#demo-name").value.trim().slice(0,60) || "Демо-ученик";
   state.user = { name };
-  state.completed = state.completed.length ? state.completed : ["zachem-spytnik"];
   saveState();
-  location.hash = "#/learn";
+  location.hash = location.hash === "#/login/first" ? "#/lesson/deepseek/zachem-spytnik" : "#/learn";
 });
 
-document.addEventListener("click", (event) => {
-  const unlock = event.target.closest("[data-unlock]");
-  if (unlock) {
+document.addEventListener("click", event => {
+  const [page,track,lesson] = location.hash.slice(2).split("/");
+  if (event.target.closest("[data-unlock]")) {
     state.qwenUnlocked = true;
     saveState();
     route();
-    return;
-  }
-
-  const complete = event.target.closest("[data-complete]");
-  if (complete) {
-    const id = complete.getAttribute("data-complete");
+  } else if (event.target.closest("[data-complete]") && page === "lesson" && isOpen(getTrack(track))) {
+    const id = event.target.closest("[data-complete]").dataset.complete;
     if (!isDone(id)) {
       state.completed.push(id);
       saveState();
-      route();
+      renderLesson(track,lesson,true);
     }
-    return;
-  }
-
-  const logout = event.target.closest("[data-logout]");
-  if (logout) {
+  } else if (event.target.closest("[data-notes]")) {
+    document.getElementById("notes")?.scrollIntoView();
+  } else if (event.target.closest("[data-logout]")) {
     state.user = null;
     saveState();
     location.hash = "#/";
-    route();
-    return;
-  }
-
-  if (event.target.closest("#bot-demo")) {
-    alert("В статическом демо вход через бота не подключён. Используй демо-вход.");
   }
 });
 
